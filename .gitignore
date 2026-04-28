@@ -27,11 +27,12 @@ frontend/.env.production.local
 Thumbs.db
 *.log
 
-# ── IDE ───────────────────────────────────────────────────────────────────────
+# ── IDE / Tools ───────────────────────────────────────────────────────────────
 .vscode/settings.json
 .idea/
 *.swp
 *.swo
+.claude/
 
 # ── Security — never commit these ─────────────────────────────────────────────
 *.pem
