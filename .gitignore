@@ -1,18 +1,45 @@
-# Python
+# ── Python ────────────────────────────────────────────────────────────────────
 backend/venv/
+backend/.venv/
 backend/__pycache__/
 backend/**/__pycache__/
 backend/**/*.pyc
+backend/**/*.pyo
+backend/*.egg-info/
 backend/staticfiles/
-backend/.env
 backend/db.sqlite3
+backend/.env
+backend/.env.local
+backend/.env.*.local
 
-# Node
+# ── Node ──────────────────────────────────────────────────────────────────────
 frontend/node_modules/
 frontend/dist/
+frontend/dist-ssr/
 frontend/.env
 frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
 
-# OS
+# ── OS ────────────────────────────────────────────────────────────────────────
 .DS_Store
+Thumbs.db
 *.log
+
+# ── IDE ───────────────────────────────────────────────────────────────────────
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# ── Security — never commit these ─────────────────────────────────────────────
+*.pem
+*.key
+*.p12
+*.pfx
+*.cert
+.env
+.env.*
+!.env.example
+!**/.env.example

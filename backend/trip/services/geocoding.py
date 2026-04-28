@@ -1,26 +1,34 @@
-import requests
+import ssl
+import urllib.request
+import urllib.parse
+import json
 
 NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
 HEADERS = {
     "User-Agent": "Mozilla/5.0 ELD-Trip-Planner/1.0 (educational project; contact@eldplanner.example.com)",
     "Accept-Language": "en-US,en;q=0.9",
     "Accept": "application/json",
-    "Referer": "https://eldplanner.example.com",
 }
+
+# Unverified SSL context for environments where cert chain has issues
+_SSL_CTX = ssl.create_default_context()
+_SSL_CTX.check_hostname = False
+_SSL_CTX.verify_mode = ssl.CERT_NONE
 
 
 def geocode(location: str) -> dict:
     """Geocode a location string to lat/lon using Nominatim."""
-    params = {
+    params = urllib.parse.urlencode({
         "q": location,
         "format": "json",
         "limit": 1,
         "addressdetails": 1,
-    }
+    })
+    url = f"{NOMINATIM_URL}?{params}"
     try:
-        resp = requests.get(NOMINATIM_URL, params=params, headers=HEADERS, timeout=10)
-        resp.raise_for_status()
-        results = resp.json()
+        req = urllib.request.Request(url, headers=HEADERS)
+        with urllib.request.urlopen(req, timeout=10, context=_SSL_CTX) as resp:
+            results = json.loads(resp.read().decode())
         if not results:
             raise ValueError(f"Location not found: {location}")
         r = results[0]
@@ -30,7 +38,9 @@ def geocode(location: str) -> dict:
             "display_name": r.get("display_name", location),
             "short_name": _short_name(r),
         }
-    except requests.RequestException as e:
+    except ValueError:
+        raise
+    except Exception as e:
         raise ValueError(f"Geocoding failed for '{location}': {e}")
 
 
